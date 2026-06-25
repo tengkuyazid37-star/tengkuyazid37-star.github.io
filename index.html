@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Unscrambler Tool</title>
+
+<style>
+:root{
+    --primary:#4f46e5;
+    --primary-dark:#3730a3;
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --text:#1e293b;
+    --muted:#64748b;
+    --border:#e2e8f0;
+    --shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+}
+
+header{
+    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+    color:white;
+    padding:40px 20px;
+    text-align:center;
+}
+
+header h1{
+    font-size:2.5rem;
+    margin-bottom:10px;
+}
+
+header p{
+    opacity:.9;
+}
+
+.container{
+    max-width:1200px;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:1fr 300px;
+    gap:25px;
+    padding:0 20px;
+}
+
+.card{
+    background:var(--card);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:30px;
+}
+
+.input-group{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+input{
+    flex:1;
+    min-width:220px;
+    padding:15px;
+    border:2px solid var(--border);
+    border-radius:10px;
+    font-size:18px;
+}
+
+input:focus{
+    outline:none;
+    border-color:var(--primary);
+}
+
+button{
+    background:var(--primary);
+    color:white;
+    border:none;
+    padding:15px 28px;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:var(--primary-dark);
+}
+
+.results{
+    border:2px dashed var(--border);
+    border-radius:10px;
+    min-height:200px;
+    padding:20px;
+}
+
+.word-tag{
+    display:inline-block;
+    background:#eef2ff;
+    color:var(--primary-dark);
+    padding:10px 14px;
+    border-radius:8px;
+    margin:5px;
+    font-weight:bold;
+}
+
+.adsense-placeholder{
+    border:2px dashed #cbd5e1;
+    background:#f8fafc;
+    color:#64748b;
+    text-align:center;
+    padding:30px 15px;
+    border-radius:12px;
+    margin-bottom:20px;
+}
+
+.sidebar h3{
+    margin-bottom:15px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:var(--muted);
+}
+
+@media(max-width:900px){
+    .container{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Word Unscrambler</h1>
+    <p>Unscramble letters instantly using our free browser-based tool.</p>
+</header>
+
+<div class="container">
+
+    <main>
+
+        <!-- GOOGLE ADSENSE TOP PLACEHOLDER -->
+        <div class="adsense-placeholder">
+            <strong>Google AdSense Top Banner Placeholder</strong>
+            <br><br>
+            Replace this section with your AdSense code.
+        </div>
+
+        <div class="card">
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="letters"
+                    placeholder="Enter scrambled letters (example: tac)"
+                >
+                <button onclick="unscrambleWords()">Unscramble</button>
+            </div>
+
+            <div class="results" id="results">
+                Enter letters above and click <strong>Unscramble</strong>.
+            </div>
+
+        </div>
+    </main>
+
+    <aside class="sidebar">
+
+        <!-- GOOGLE ADSENSE SIDEBAR PLACEHOLDER -->
+        <div class="adsense-placeholder">
+            <strong>Google AdSense Sidebar Placeholder</strong>
+            <br><br>
+            Replace this section with your AdSense code.
+        </div>
+
+        <div class="card">
+            <h3>Tips</h3>
+            <p>
+                • Enter letters only.<br><br>
+                • Results are sorted alphabetically.<br><br>
+                • Longer words may take slightly longer to process.
+            </p>
+        </div>
+
+    </aside>
+
+</div>
+
+<footer>
+    © 2026 Word Unscrambler Tool. All rights reserved.
+</footer>
+
+<script>
+// Sample dictionary (few hundred common words)
+
+const dictionary = [
+"able","about","above","accept","account","across","act","action",
+"activity","actually","add","address","admit","adult","affect","after",
+"again","against","age","agency","agent","ago","agree","ahead","air",
+"all","allow","almost","alone","along","already","also","although",
+"always","American","among","amount","analysis","animal","another",
+"answer","any","anyone","anything","appear","apply","approach","area",
+"argue","arm","around","arrive","art","article","artist","ask","assume",
+"attack","attention","attorney","audience","author","available","avoid",
+"away","baby","back","bad","bag","ball","bank","bar","base","beat",
+"beautiful","because","become","bed","before","begin","behavior","behind",
+"believe","benefit","best","better","between","beyond","big","bill",
+"black","blood","blue","board","body","book","born","both","box","boy",
+"break","bring","brother","budget","build","building","business","buy",
+"call","camera","campaign","can","cancer","candidate","capital","car",
+"card","care","career","carry","case","catch","cause","cell","center",
+"central","century","certain","chair","challenge","chance","change",
+"character","charge","check","child","choice","choose","church","city",
+"civil","claim","class","clear","close","coach","cold","collection",
+"college","color","come","commercial","common","community","company",
+"compare","computer","concern","condition","conference","Congress",
+"consider","consumer","contain","continue","control","cost","could",
+"country","couple","course","court","cover","create","crime","cultural",
+"culture","cup","current","customer","cut","dark","data","daughter",
+"day","dead","deal","death","debate","decade","decide","decision",
+"deep","defense","degree","democrat","describe","design","despite",
+"detail","determine","develop","development","difference","different",
+"difficult","dinner","direction","director","discover","discuss",
+"disease","doctor","dog","door","down","draw","dream","drive","drop",
+"drug","during","each","early","east","easy","eat","economic","economy",
+"edge","education","effect","effort","eight","either","election","else",
+"employee","energy","enjoy","enough","enter","entire","environment",
+"especially","establish","even","evening","event","ever","every",
+"everyone","everything","evidence","exactly","example","executive",
+"exist","expect","experience","expert","explain","eye","face","fact",
+"factor","fail","fall","family","far","fast","father","fear","federal",
+"feel","feeling","few","field","fight","figure","fill","film","final",
+"finally","financial","find","fine","finger","finish","fire","firm",
+"first","fish","five","floor","focus","follow","food","foot","force",
+"foreign","forget","form","former","forward","four","free","friend",
+"from","front","full","fund","future","game","garden","gas","general",
+"generation","girl","give","glass","goal","good","government","great",
+"green","ground","group","grow","growth","guess","gun","guy","hair",
+"half","hand","hang","happen","happy","hard","have","head","health",
+"hear","heart","heat","heavy","help","her","here","high","history",
+"hold","home","hope","hospital","hotel","hour","house","however","huge",
+"human","hundred","husband","idea","identify","image","imagine",
+"important","improve","include","increase","indeed","indicate",
+"individual","industry","information","inside","instead","institution",
+"interest","international","interview","into","investment","involve",
+"issue","item","join","just","keep","kid","kill","kind","kitchen",
+"know","knowledge","land","language","large","last","late","later",
+"laugh","law","lawyer","lead","leader","learn","least","leave","left",
+"letter","level","life","light","like","likely","line","list","listen",
+"little","live","local","long","look","lose","loss","love","machine",
+"magazine","main","maintain","major","make","man","manage","management",
+"manager","many","market","marriage","material","matter","maybe",
+"mean","measure","media","medical","meet","meeting","member","memory",
+"mention","message","method","middle","might","military","million",
+"mind","minute","miss","mission","model","modern","moment","money",
+"month","more","morning","mother","mouth","move","movement","movie",
+"music","must","name","nation","national","natural","nature","near",
+"nearly","necessary","need","network","never","news","next","night",
+"none","north","note","nothing","notice","number","occur","offer",
+"office","officer","official","often","once","only","open","operation",
+"opportunity","option","order","organization","other","others","our",
+"outside","over","owner","page","pain","painting","paper","parent",
+"part","participant","particular","partner","party","pass","past",
+"patient","pattern","pay","peace","people","perform","performance",
+"perhaps","period","person","personal","phone","physical","pick",
+"picture","piece","place","plan","plant","play","player","point",
+"police","policy","political","poor","popular","population","position",
+"positive","possible","power","practice","prepare","present","president",
+"pressure","pretty","prevent","price","private","probably","problem",
+"process","produce","product","production","professional","professor",
+"program","project","property","protect","prove","provide","public",
+"purpose","quality","question","quick","quite","radio","raise","range",
+"rate","rather","reach","read","ready","real","reality","realize",
+"really","reason","receive","recent","recognize","record","reduce",
+"reflect","region","relate","relationship","religious","remain",
+"remember","remove","report","represent","require","research","resource",
+"respond","response","result","return","reveal","rich","right","rise",
+"risk","road","rock","role","room","rule","run","safe","same","save",
+"say","scene","school","science","scientist","score","sea","season",
+"seat","second","section","security","seek","seem","sell","send",
+"senior","sense","series","serious","serve","service","set","seven",
+"several","shake","share","shoot","short","should","show","side",
+"sign","significant","similar","simple","simply","since","sing",
+"sister","site","situation","size","skill","skin","small","social",
+"society","soldier","some","somebody","someone","something","sometimes",
+"song","soon","sort","sound","source","south","space","speak","special",
+"specific","speech","spend","sport","spring","staff","stage","stand",
+"standard","star","start","state","statement","station","stay","step",
+"still","stock","stop","store","story","strategy","street","strong",
+"student","study","stuff","style","subject","success","successful",
+"such","suddenly","suffer","suggest","summer","support","sure","system",
+"table","take","talk","task","teach","teacher","team","technology",
+"television","tell","tend","term","test","than","thank","that","their",
+"them","themselves","then","theory","there","these","thing","think",
+"third","those","though","thought","thousand","threat","three","through",
+"time","today","together","tonight","total","touch","toward","town",
+"trade","traditional","training","travel","treat","treatment","tree",
+"trial","trip","trouble","true","truth","turn","under","understand",
+"unit","until","upon","usually","value","various","very","victim",
+"view","violence","visit","voice","wait","walk","wall","want","war",
+"watch","water","weapon","wear","week","weight","well","west","what",
+"when","where","whether","which","while","white","whole","whose","wife",
+"will","wind","window","wish","with","within","without","woman","wonder",
+"word","work","worker","world","worry","would","write","writer","wrong",
+"yard","yeah","year","young",
+
+// Short words for unscrambling
+"cat","act","tac","dog","god","rat","tar","art","eat","tea","ate",
+"listen","silent","enlist","inlets","stone","tones","notes","onset"
+];
+
+function sortWord(word){
+    return word.toLowerCase().split('').sort().join('');
+}
+
+function unscrambleWords(){
+
+    const input = document.getElementById('letters')
+        .value
+        .toLowerCase()
+        .replace(/[^a-z]/g,'');
+
+    const resultsDiv = document.getElementById('results');
+
+    if(!input){
+        resultsDiv.innerHTML = "Please enter letters.";
+        return;
+    }
+
+    const sortedInput = sortWord(input);
+
+    const matches = dictionary.filter(word=>{
+        return word.length === input.length &&
+               sortWord(word) === sortedInput;
+    });
+
+    const unique = [...new Set(matches)].sort();
+
+    if(unique.length === 0){
+        resultsDiv.innerHTML =
+            "<strong>No matching words found.</strong>";
+        return;
+    }
+
+    resultsDiv.innerHTML =
+        `<h3>Found ${unique.length} word(s)</h3><br>`;
+
+    unique.forEach(word=>{
+        resultsDiv.innerHTML +=
+            `<span class="word-tag">${word}</span>`;
+    });
+}
+
+document.getElementById("letters").addEventListener("keypress", e=>{
+    if(e.key==="Enter"){
+        unscrambleWords();
+    }
+});
+</script>
+
+</body>
+</html>
